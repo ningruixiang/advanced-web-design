@@ -369,6 +369,30 @@
             transform: translateY(-2px);
         }
 
+        /* ===== 返回作品集按钮 ===== */
+        .yl_backBtn {
+            position: fixed;
+            left: 26px;
+            bottom: 26px;
+            padding: 11px 22px;
+            border: 1px solid var(--yl_navy);
+            border-radius: 999px;
+            font-family: inherit;
+            font-size: 13.5px;
+            color: var(--yl_navy);
+            background: #fff;
+            text-decoration: none;
+            box-shadow: 0 8px 20px rgba(16, 48, 92, 0.12);
+            cursor: pointer;
+            transition: transform 0.16s ease, background 0.16s ease;
+            z-index: 20;
+        }
+
+        .yl_backBtn:hover {
+            background: var(--yl_navySoft);
+            transform: translateY(-2px);
+        }
+
         /* ===== 打印 ===== */
         @page {
             size: A4;
@@ -455,7 +479,7 @@
         </div>
         <ul class="yl_cvContact">
             <li><span class="yl_ctKey">GitHub</span><a href="https://github.com/ningruixiang" target="_blank" rel="noopener">github.com/ningruixiang</a></li>
-            <li><span class="yl_ctKey">在线作品</span><a href="https://ningruixiang.github.io/advanced-web-design/" target="_blank" rel="noopener">ningruixiang.github.io/advanced-web-design</a></li>
+            <li><span class="yl_ctKey">在线作品</span><a href="https://37m2cpcfcn2dtkrwwzh.traesite.cn/" target="_blank" rel="noopener">作品集 · traesite</a></li>
         </ul>
     </header>
 
@@ -584,12 +608,13 @@
     </section>
 
     <footer class="yl_cvFoot">
-        <span>作品集　<a href="https://ningruixiang.github.io/advanced-web-design/" target="_blank" rel="noopener">ningruixiang.github.io/advanced-web-design</a></span>
+        <span>作品集　<a href="https://37m2cpcfcn2dtkrwwzh.traesite.cn/" target="_blank" rel="noopener">37m2cpcfcn2dtkrwwzh.traesite.cn</a></span>
         <span>源码　<a href="https://github.com/ningruixiang/advanced-web-design" target="_blank" rel="noopener">github.com/ningruixiang/advanced-web-design</a></span>
     </footer>
 
 </div>
 
 <button class="yl_printBtn" type="button" onclick="window.print()">打印 / 导出 PDF</button>
+<a class="yl_backBtn" href="index.html">← 返回作品集</a>
 </body>
 </html>

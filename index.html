@@ -3,7 +3,17 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>宁瑞祥 ·《高级网页设计》课堂实践</title>
+    <title>宁瑞祥 · 前端开发作品集</title>
+    <meta name="description" content="宁瑞祥前端开发作品集：37 个原生 HTML/CSS/JS 单页作品，覆盖 CSS 布局与动画、ECharts 可视化、Mermaid 图表、Three.js 三维场景，零框架零 CDN 离线可运行。">
+    <meta name="author" content="宁瑞祥">
+    <meta name="theme-color" content="#0b0d12">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="宁瑞祥 · 前端开发作品集">
+    <meta property="og:description" content="37 个原生 HTML/CSS/JS 单页作品：CSS 布局与动画、ECharts 可视化、Mermaid 图表、Three.js 三维场景，全部离线可运行。">
+    <meta property="og:url" content="https://37m2cpcfcn2dtkrwwzh.traesite.cn/">
+    <meta property="og:locale" content="zh_CN">
+    <meta name="twitter:card" content="summary">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0d12'/%3E%3Ctext x='32' y='45' font-size='34' font-family='Georgia,serif' fill='%23ffe4b3' text-anchor='middle'%3EN%3C/text%3E%3C/svg%3E">
     <style>
         /* ===== 全局重置：苹果极简风 ===== */
         * {
@@ -443,6 +453,311 @@
                 transition: none !important;
             }
         }
+        /* ===== 无障碍：跳过导航直达内容 ===== */
+        .yl_skip {
+            position: absolute;
+            left: 16px;
+            top: -64px;
+            z-index: 100;
+            padding: 10px 18px;
+            border-radius: 10px;
+            background: #1d1d1f;
+            color: #ffffff;
+            font-size: 14px;
+            text-decoration: none;
+            transition: top 0.2s ease;
+        }
+
+        .yl_skip:focus {
+            top: 16px;
+        }
+
+        /* ===== 键盘焦点可见 ===== */
+        .card:focus-visible,
+        .yl_search:focus-within,
+        .yl_chip:focus-visible,
+        .floating button:focus-visible {
+            outline: 2px solid #007aff;
+            outline-offset: 3px;
+        }
+
+        /* ===== 检索与筛选工具条 ===== */
+        .yl_toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 12px;
+            margin: 20px 0 26px;
+        }
+
+        .yl_search {
+            display: flex;
+            flex: 1 1 300px;
+            align-items: center;
+            gap: 8px;
+            min-width: 0;
+            padding: 9px 16px;
+            border: 1px solid rgba(0, 0, 0, 0.1);
+            border-radius: 999px;
+            background: #ffffff;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+        }
+
+        .yl_search_icon {
+            font-size: 16px;
+            color: #86868b;
+        }
+
+        .yl_search input {
+            flex: 1;
+            min-width: 0;
+            border: none;
+            background: transparent;
+            color: #1d1d1f;
+            font-family: inherit;
+            font-size: 14px;
+            outline: none;
+        }
+
+        .yl_search input::placeholder {
+            color: #a1a1a6;
+        }
+
+        .yl_chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .yl_chip {
+            padding: 6px 13px;
+            border: 1px solid rgba(0, 0, 0, 0.12);
+            border-radius: 999px;
+            background: #ffffff;
+            color: #1d1d1f;
+            font-family: inherit;
+            font-size: 13px;
+            cursor: pointer;
+            transition: all 0.18s ease;
+        }
+
+        .yl_chip:hover {
+            border-color: rgba(0, 0, 0, 0.3);
+        }
+
+        .yl_chip[aria-pressed="true"] {
+            background: #1d1d1f;
+            border-color: #1d1d1f;
+            color: #ffffff;
+        }
+
+        .yl_result {
+            width: 100%;
+            margin: 0;
+            font-size: 13px;
+            color: #86868b;
+        }
+
+        .yl_empty {
+            padding: 40px 0;
+            text-align: center;
+            font-size: 14px;
+            color: #86868b;
+        }
+
+        .card[hidden] {
+            display: none !important;
+        }
+
+        /* ===== 卡片上的技术库徽标 ===== */
+        .yl_lib {
+            display: inline-block;
+            margin-left: 8px;
+            padding: 1px 8px;
+            border: 1px solid rgba(0, 122, 255, 0.28);
+            border-radius: 999px;
+            background: rgba(0, 122, 255, 0.07);
+            color: #0071e3;
+            font-size: 11px;
+            letter-spacing: 0.3px;
+            vertical-align: middle;
+        }
+
+        @media (max-width: 600px) {
+            .yl_search {
+                flex: 1 1 100%;
+            }
+
+            .yl_chip {
+                padding: 5px 11px;
+                font-size: 12px;
+            }
+        }
+
+        /* ===== 作品集：Hero CTA 按钮 ===== */
+        .yl_heroCta {
+            display: flex;
+            justify-content: center;
+            gap: 14px;
+            margin-top: 26px;
+            flex-wrap: wrap;
+        }
+
+        .yl_heroBtn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 12px 26px;
+            border-radius: 999px;
+            font-size: 15px;
+            font-weight: 500;
+            text-decoration: none;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            cursor: pointer;
+            border: none;
+        }
+
+        .yl_heroBtn.yl_primary {
+            background: #ffffff;
+            color: #1d1d1f;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.18);
+        }
+
+        .yl_heroBtn.yl_primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 28px rgba(0,0,0,0.22);
+        }
+
+        .yl_heroBtn.yl_ghost {
+            background: rgba(255,255,255,0.18);
+            color: #ffffff;
+            border: 1px solid rgba(255,255,255,0.4);
+            backdrop-filter: blur(10px);
+        }
+
+        .yl_heroBtn.yl_ghost:hover {
+            transform: translateY(-2px);
+            background: rgba(255,255,255,0.28);
+        }
+
+        /* ===== 作品集：统计数据条 ===== */
+        .yl_stats {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+
+        .yl_stat {
+            text-align: center;
+            color: #ffffff;
+        }
+
+        .yl_statNum {
+            display: block;
+            font-size: 2.2em;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-shadow: 0 2px 8px rgba(0,0,0,0.15);
+        }
+
+        .yl_statLabel {
+            font-size: 0.85em;
+            opacity: 0.9;
+            margin-top: 2px;
+        }
+
+        /* ===== 作品集：关于我板块 ===== */
+        .yl_about {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 32px;
+            margin-bottom: 50px;
+            align-items: start;
+        }
+
+        .yl_aboutIntro {
+            font-size: 1.05em;
+            line-height: 1.9;
+            color: #3a3a3c;
+        }
+
+        .yl_aboutIntro strong {
+            color: #1d1d1f;
+        }
+
+        .yl_aboutIntro p + p {
+            margin-top: 12px;
+        }
+
+        .yl_aboutHighlights {
+            display: grid;
+            gap: 12px;
+        }
+
+        .yl_highlight {
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+            padding: 16px 18px;
+            background: #ffffff;
+            border-radius: 14px;
+            border: 1px solid rgba(0,0,0,0.05);
+            box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .yl_highlight:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(0,122,255,0.1);
+        }
+
+        .yl_highlightIcon {
+            flex-shrink: 0;
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            color: #ffffff;
+        }
+
+        .yl_highlight:nth-child(1) .yl_highlightIcon { background: linear-gradient(135deg, #007aff, #5ac8fa); }
+        .yl_highlight:nth-child(2) .yl_highlightIcon { background: linear-gradient(135deg, #af52de, #ff2d55); }
+        .yl_highlight:nth-child(3) .yl_highlightIcon { background: linear-gradient(135deg, #34c759, #30d158); }
+        .yl_highlight:nth-child(4) .yl_highlightIcon { background: linear-gradient(135deg, #ff9500, #ff3b30); }
+
+        .yl_highlightText h4 {
+            font-size: 14px;
+            font-weight: 600;
+            color: #1d1d1f;
+            margin-bottom: 3px;
+        }
+
+        .yl_highlightText p {
+            font-size: 13px;
+            color: #6e6e73;
+            line-height: 1.6;
+        }
+
+        @media (max-width: 720px) {
+            .yl_about {
+                grid-template-columns: 1fr;
+                gap: 24px;
+            }
+
+            .yl_stats {
+                gap: 26px;
+            }
+
+            .yl_statNum {
+                font-size: 1.8em;
+            }
+        }
+
     </style>
 </head>
 <body>
@@ -452,6 +767,8 @@
   日期：2026-10-22
   功能：课程实践导航首页
 -->
+
+    <a class="yl_skip" href="#main">跳到主要内容</a>
 
     <!-- ===== 滚动进度条 ===== -->
     <div class="progress-bar" id="progress"></div>
@@ -464,367 +781,438 @@
         <span class="blob b1"></span>
         <span class="blob b2"></span>
         <span class="blob b3"></span>
-        <h1>《高级网页设计》课堂实践</h1>
-        <p class="subtitle">授课教师：宁瑞祥</p>
-        <span class="badge">原生代码 · 无 CDN · 苹果极简风格</span>
-        <div class="clock" id="clock">📅 课堂时光 · --:--:--</div>
+        <h1>宁瑞祥 · 前端开发作品集</h1>
+        <p class="subtitle">2023 级 计算机23005 · 学号 2001010503 · 原生前端 / 数据可视化 / 三维渲染</p>
+        <span class="badge">原生代码 · 零框架零 CDN · 离线可运行</span>
+
+        <div class="yl_heroCta">
+            <a class="yl_heroBtn yl_primary" href="resume.html">📄 查看简历</a>
+            <a class="yl_heroBtn yl_ghost" href="#works">🖼️ 浏览作品</a>
+        </div>
+
+        <div class="yl_stats">
+            <div class="yl_stat">
+                <span class="yl_statNum">37</span>
+                <span class="yl_statLabel">课堂实践作品</span>
+            </div>
+            <div class="yl_stat">
+                <span class="yl_statNum">5</span>
+                <span class="yl_statLabel">覆盖章节</span>
+            </div>
+            <div class="yl_stat">
+                <span class="yl_statNum">3</span>
+                <span class="yl_statLabel">可视化 / 三维库</span>
+            </div>
+            <div class="yl_stat">
+                <span class="yl_statNum">0</span>
+                <span class="yl_statLabel">线上报错</span>
+            </div>
+        </div>
+
+        <div class="clock" id="clock" aria-hidden="true">📅 作品集时光 · --:--:--</div>
     </header>
 
-    <main class="container">
+    <main class="container" id="main">
 
-        <!-- ===== 课堂作业列表 ===== -->
-        <h2 class="section-title">本目录下的所有网页</h2>
-        <p class="section-desc">点击卡片即可跳转至对应实践页面。</p>
+        <!-- ===== 关于我 ===== -->
+        <h2 class="section-title">关于我</h2>
+        <p class="section-desc">计算机 23005 班在读，原生前端方向，能独立走完"设计 → 实现 → 部署"的完整链路。</p>
+
+        <section class="yl_about">
+            <div class="yl_aboutIntro">
+                <p><strong>你好，我是宁瑞祥</strong>，学号 2001010503。这是我的前端开发作品集——这里的每一个页面都是我亲手写出来的，没有用任何框架或在线 CDN，断网也能直接打开。</p>
+                <p>我喜欢把复杂的知识点做成可以交互的实验台：Flex 布局实验室、数组方法可视化、Promise 流水线……让学习变得看得见、摸得着。</p>
+                <p>课余在尝试数据可视化（ECharts / Mermaid）和三维场景（Three.js），最近正投入 HarmonyOS 校园二手交易系统的设计与实现。</p>
+            </div>
+            <div class="yl_aboutHighlights">
+                <div class="yl_highlight">
+                    <div class="yl_highlightIcon">💻</div>
+                    <div class="yl_highlightText">
+                        <h4>原生前端功底</h4>
+                        <p>HTML5 / CSS3 / 原生 JavaScript（ES6+），37 个单页作品零框架零 CDN</p>
+                    </div>
+                </div>
+                <div class="yl_highlight">
+                    <div class="yl_highlightIcon">📊</div>
+                    <div class="yl_highlightText">
+                        <h4>数据可视化</h4>
+                        <p>ECharts 桑基图 / 雷达图 / 大屏 / 地图，Mermaid 流程图与 ER 图</p>
+                    </div>
+                </div>
+                <div class="yl_highlight">
+                    <div class="yl_highlightIcon">🌐</div>
+                    <div class="yl_highlightText">
+                        <h4>三维渲染</h4>
+                        <p>Three.js 3D 柱状图 / 地球 / 拉伸中国地图，Raycaster 拾取交互</p>
+                    </div>
+                </div>
+                <div class="yl_highlight">
+                    <div class="yl_highlightIcon">🤖</div>
+                    <div class="yl_highlightText">
+                        <h4>AI 协作习惯</h4>
+                        <p>规则文件约束产出，提示词留痕，Git 按功能提交，交付可读可维护</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== 作品展示 ===== -->
+        <h2 class="section-title" id="works">作品展示 · 37 个课堂实践</h2>
+        <p class="section-desc">点击卡片即可跳转至对应实践页面。支持按章节筛选和关键词搜索。</p>
+
+        <!-- ===== 检索与筛选 ===== -->
+        <div class="yl_toolbar">
+            <label class="yl_search">
+                <span class="yl_search_icon" aria-hidden="true">⌕</span>
+                <input id="yl_search_input" type="search" placeholder="搜索课程号、标题或技术点，如 18-8 / 地图 / flex" autocomplete="off" aria-label="搜索作品">
+            </label>
+            <div class="yl_chips" id="yl_chips" role="group" aria-label="按章节筛选"></div>
+            <p class="yl_result" id="yl_result" aria-live="polite"></p>
+        </div>
 
         <div class="grid">
-            <a class="card reveal" href="4-1.html">
+            <a class="card reveal" href="4-1.html" data-chapter="4">
                 <span class="glow"></span>
                 <span class="shine"></span>
-                <span class="num">1</span>
+                <span class="num">4-1</span>
                 <h3>CSS 进阶 · 选择器</h3>
                 <div class="file">4-1.html</div>
                 <p>知识点：群组选择器、后代选择器、层叠与继承。学号 2001010503，姓名 宁瑞祥，班级 计算机23005，难度 5 星。</p>
                 <span class="arrow">点击查看 →</span>
             </a>
-            <a class="card reveal" href="5-1层叠与继承.html">
+            <a class="card reveal" href="5-1层叠与继承.html" data-chapter="5">
                 <span class="glow"></span>
                 <span class="shine"></span>
-                <span class="num">2</span>
+                <span class="num">5-1</span>
                 <h3>层叠与继承</h3>
                 <div class="file">5-1层叠与继承.html</div>
                 <p>3D 极简风格展示 CSS 层叠优先级、!important 权重、继承规则，立体球体 + 优先级阶梯。</p>
                 <span class="arrow">点击查看 →</span>
             </a>
-            <a class="card reveal" href="5-2盒模型.html">
+            <a class="card reveal" href="5-2盒模型.html" data-chapter="5">
                 <span class="glow"></span>
                 <span class="shine"></span>
-                <span class="num">3</span>
+                <span class="num">5-2</span>
                 <h3>盒子模型</h3>
                 <div class="file">5-2盒模型.html</div>
                 <p>border/padding/margin/content 四要素可视化，3D 嵌套解剖图，dotted 边框 3px 红色。</p>
                 <span class="arrow">点击查看 →</span>
             </a>
-            <a class="card reveal" href="6-1flex.html">
+            <a class="card reveal" href="6-1flex.html" data-chapter="6">
                 <span class="glow"></span>
                 <span class="shine"></span>
-                <span class="num">4</span>
+                <span class="num">6-1</span>
                 <h3>Flex 布局实验室</h3>
                 <div class="file">6-1flex.html</div>
                 <p>13 个 Flex 属性完整交互演示：direction/wrap/justify/align/order/grow/shrink/basis，实时代码生成。</p>
                 <span class="arrow">点击查看 →</span>
             </a>
-            <a class="card reveal" href="6-2.html">
+            <a class="card reveal" href="6-2.html" data-chapter="6">
                 <span class="glow"></span>
                 <span class="shine"></span>
-                <span class="num">5</span>
+                <span class="num">6-2</span>
                 <h3>Flex 头部模式图鉴</h3>
                 <div class="file">6-2.html</div>
                 <p>4 种 Flex 头部布局模式：space-between / flex-grow / absolute 定位 / 导航栏分栏。</p>
                 <span class="arrow">点击查看 →</span>
             </a>
-            <a class="card reveal" href="7-1上图下文.html">
+            <a class="card reveal" href="7-1上图下文.html" data-chapter="7">
                 <span class="glow"></span>
                 <span class="shine"></span>
-                <span class="num">6</span>
+                <span class="num">7-1</span>
                 <h3>上图下文布局</h3>
                 <div class="file">7-1上图下文.html</div>
                 <p>经典图文卡片布局，图片在上文字在下，hover 过渡动画。</p>
                 <span class="arrow">点击查看 →</span>
             </a>
-            <a class="card reveal" href="7-2左图右文.html">
+            <a class="card reveal" href="7-2左图右文.html" data-chapter="7">
                 <span class="glow"></span>
                 <span class="shine"></span>
-                <span class="num">7</span>
+                <span class="num">7-2</span>
                 <h3>左图右文布局</h3>
                 <div class="file">7-2左图右文.html</div>
                 <p>水平图文排列，左图右文结构，响应式适配与过渡效果。</p>
                 <span class="arrow">点击查看 →</span>
             </a>
-            <a class="card reveal" href="8-1css.html">
+            <a class="card reveal" href="8-1css.html" data-chapter="8">
                 <span class="glow"></span>
                 <span class="shine"></span>
-                <span class="num">8</span>
+                <span class="num">8-1</span>
                 <h3>CSS3 选择器实验室</h3>
                 <div class="file">8-1css.html</div>
                 <p>nth-child / first-of-type / odd-even 全部选择器交互演示，12 框各自独特 hover 旋转变形，点击勾选。</p>
                 <span class="arrow">点击查看 →</span>
             </a>
-            <a class="card reveal" href="9-1transtion.html">
+            <a class="card reveal" href="9-1transtion.html" data-chapter="9">
                 <span class="glow"></span>
                 <span class="shine"></span>
-                <span class="num">9</span>
+                <span class="num">9-1</span>
                 <h3>Transition 过渡 · 火星星舰</h3>
                 <div class="file">9-1transtion.html</div>
                 <p>马斯克/NASA/星舰主题，3×3 网格 9 张素材，transition 上浮放大 + 色彩增强过渡。</p>
                 <span class="arrow">点击查看 →</span>
             </a>
-            <a class="card reveal" href="10-1animation.html">
+            <a class="card reveal" href="10-1animation.html" data-chapter="10">
                 <span class="glow"></span>
                 <span class="shine"></span>
-                <span class="num">10</span>
+                <span class="num">10-1</span>
                 <h3>CSS Animation · iPhone 17</h3>
                 <div class="file">10-1animation.html</div>
                 <p>纯 CSS 绘制 iPhone 17 钛金属机身 + 三摄模组，发布会风格动画序列：浮入、3D 旋转、屏幕亮起、光晕脉冲。</p>
                 <span class="arrow">点击查看 →</span>
             </a>
-            <a class="card reveal" href="11-1slideshow.html">
+            <a class="card reveal" href="11-1slideshow.html" data-chapter="11">
                 <span class="glow"></span>
                 <span class="shine"></span>
-                <span class="num">11</span>
+                <span class="num">11-1</span>
                 <h3>纯 CSS 幻灯片 · 课程回顾</h3>
                 <div class="file">11-1slideshow.html</div>
                 <p>6 页 Keynote 风格幻灯片，radio + :checked 纯 CSS 切换，自动播放 + 进度环 + 键盘左右键 + 悬停暂停。</p>
                 <span class="arrow">点击查看 →</span>
             </a>
-            <a class="card reveal" href="12-1.html">
+            <a class="card reveal" href="12-1.html" data-chapter="12">
                 <span class="glow"></span>
                 <span class="shine"></span>
-                <span class="num">12</span>
+                <span class="num">12-1</span>
                 <h3>CSS 长度单位实验室</h3>
                 <div class="file">12-1.html</div>
                 <p>px / em / rem / % / vw / vh / vmin / vmax 八大单位可视化对比，根字号滑块实时演示 em 与 rem 差异，窗口缩放看视口单位变化。</p>
                 <span class="arrow">点击查看 →</span>
             </a>
-            <a class="card reveal" href="13-1.html">
+            <a class="card reveal" href="13-1.html" data-chapter="13">
                 <span class="glow"></span>
                 <span class="shine"></span>
-                <span class="num">13</span>
+                <span class="num">13-1</span>
                 <h3>CSS3 3D 动画实验室</h3>
                 <div class="file">13-1.html</div>
                 <p>perspective 透视、preserve-3d、rotateX/Y/Z 三轴对比、自动旋转六面立方体、鼠标悬停 3D 翻转卡片，带知识点标注。</p>
                 <span class="arrow">点击查看 →</span>
             </a>
-            <a class="card reveal" href="14-1-fontawesome.html">
+            <a class="card reveal" href="14-1-fontawesome.html" data-chapter="14">
                 <span class="glow"></span>
                 <span class="shine"></span>
-                <span class="num">14</span>
+                <span class="num">14-1</span>
                 <h3>Font Awesome 字体图标</h3>
                 <div class="file">14-1-fontawesome.html</div>
                 <p>字体图标方式：woff2 字体文件本地化部署，66 个 Solid/Regular/Brands 图标，大小颜色实时控制，6 种纯 CSS 动画类。</p>
                 <span class="arrow">点击查看 →</span>
             </a>
-            <a class="card reveal" href="14-2-lucide.html">
+            <a class="card reveal" href="14-2-lucide.html" data-chapter="14">
                 <span class="glow"></span>
                 <span class="shine"></span>
-                <span class="num">15</span>
+                <span class="num">14-2</span>
                 <h3>Lucide SVG 矢量图标</h3>
                 <div class="file">14-2-lucide.html</div>
                 <p>SVG 方式：72 个内联矢量图标，stroke-width 描边宽度 / 大小 / 颜色实时调节，实时查看 SVG 源码。</p>
                 <span class="arrow">点击查看 →</span>
             </a>
-            <a class="card reveal" href="15-1.html">
+            <a class="card reveal" href="15-1.html" data-chapter="15">
                 <span class="glow"></span>
                 <span class="shine"></span>
-                <span class="num">16</span>
+                <span class="num">15-1</span>
                 <h3>JavaScript 六大数据类型</h3>
                 <div class="file">15-1.html</div>
                 <p>演示 Number / String / Boolean / Undefined / Null / Object 六种基本类型，示例按钮实时 typeof 检测，控制台检测台与速查表。</p>
                 <span class="arrow">点击查看 →</span>
             </a>
-            <a class="card reveal" href="15-2.html">
+            <a class="card reveal" href="15-2.html" data-chapter="15">
                 <span class="glow"></span>
                 <span class="shine"></span>
-                <span class="num">17</span>
+                <span class="num">15-2</span>
                 <h3>逢7过（数7游戏）</h3>
                 <div class="file">15-2.html</div>
                 <p>Flex 自动换行批量生成 1~100 盒子，7 的倍数或含 7 的数字盒子为空并橙色区分，波浪入场动画，点击空盒可偷看被跳过的数字。</p>
                 <span class="arrow">点击查看 →</span>
             </a>
-            <a class="card reveal" href="15-3.html">
+            <a class="card reveal" href="15-3.html" data-chapter="15">
                 <span class="glow"></span>
                 <span class="shine"></span>
-                <span class="num">18</span>
+                <span class="num">15-3</span>
                 <h3>JavaScript 循环与条件</h3>
                 <div class="file">15-3.html</div>
                 <p>for / while / do-while / for...of / for...in 五种循环 + if / 三元 / switch / break / continue 九段可运行代码块，点击实时执行并逐行动画显示结果。</p>
                 <span class="arrow">点击查看 →</span>
             </a>
-            <a class="card reveal" href="16-1.html">
+            <a class="card reveal" href="16-1.html" data-chapter="16">
                 <span class="glow"></span>
                 <span class="shine"></span>
-                <span class="num">19</span>
+                <span class="num">16-1</span>
                 <h3>JavaScript 数组方法可视化</h3>
                 <div class="file">16-1.html</div>
                 <p>把数组当作一排盒子：实时实验台可直接 push / pop / sort / reverse 观察盒子增减，21 个方法卡片逐一点击演示「原数组 → 结果 → 返回值」，附速查表。</p>
                 <span class="arrow">点击查看 →</span>
             </a>
-            <a class="card reveal" href="16-2.html">
+            <a class="card reveal" href="16-2.html" data-chapter="16">
                 <span class="glow"></span>
                 <span class="shine"></span>
-                <span class="num">20</span>
+                <span class="num">16-2</span>
                 <h3>JavaScript 对象操作可视化</h3>
                 <div class="file">16-2.html</div>
                 <p>把对象当作一串「键 : 值」卡片：实时实验台可直接增删改查属性，17 张操作卡片演示取值、in 查询、Object.assign、展开运算符、冻结与深拷贝等，附速查表。</p>
                 <span class="arrow">点击查看 →</span>
             </a>
-            <a class="card reveal" href="16-3.html">
+            <a class="card reveal" href="16-3.html" data-chapter="16">
                 <span class="glow"></span>
                 <span class="shine"></span>
-                <span class="num">21</span>
+                <span class="num">16-3</span>
                 <h3>热搜榜聚合 UI · 图标应用</h3>
                 <div class="file">16-3.html</div>
                 <p>参考热榜 App 样式复刻三栏榜单（热搜榜 / 视频榜 / 飙升榜），使用本地 Font Awesome + iconfont 自定义字体两种图标源，换一换按钮 + Tab 切换交互，13 行速查表。</p>
                 <span class="arrow">点击查看 →</span>
             </a>
-            <a class="card reveal" href="16-4.html">
+            <a class="card reveal" href="16-4.html" data-chapter="16">
                 <span class="glow"></span>
                 <span class="shine"></span>
-                <span class="num">22</span>
+                <span class="num">16-4</span>
                 <h3>新车上市折叠表格</h3>
                 <div class="file">16-4.html</div>
                 <p>参考汽车门户 Tab 切换 + 点击行展开交互：最新上市 / 即将上市两个数据源，点任一行手风琴展开图片 + 6 规格格 + 操作按钮，附折叠原理速查表。</p>
                 <span class="arrow">点击查看 →</span>
             </a>
-            <a class="card reveal" href="17-1.html">
+            <a class="card reveal" href="17-1.html" data-chapter="17">
                 <span class="glow"></span>
                 <span class="shine"></span>
-                <span class="num">23</span>
+                <span class="num">17-1</span>
                 <h3>JSON 可视化</h3>
                 <div class="file">17-1.html</div>
                 <p>展示 JSON 六种合法值（对象 / 数组 / 字符串 / 数字 / 布尔 / null），含在线 parse / stringify 实验台、嵌套结构缩进树、常见陷阱提示、速查表。</p>
                 <span class="arrow">点击查看 →</span>
             </a>
-            <a class="card reveal" href="17-2.html">
+            <a class="card reveal" href="17-2.html" data-chapter="17">
                 <span class="glow"></span>
                 <span class="shine"></span>
-                <span class="num">24</span>
+                <span class="num">17-2</span>
                 <h3>Fetch 网络请求演示</h3>
                 <div class="file">17-2.html</div>
                 <p>选 4 个可跨域公开接口（GitHub Zen / JSONPlaceholder / DummyJSON / Linux 仓库），实时 fetch 看 loading → 成功 / 失败时间线 + JSON 预览 + 原始文本，附标准模板代码。</p>
                 <span class="arrow">点击查看 →</span>
             </a>
-            <a class="card reveal" href="17-3.html">
+            <a class="card reveal" href="17-3.html" data-chapter="17">
                 <span class="glow"></span>
                 <span class="shine"></span>
-                <span class="num">25</span>
+                <span class="num">17-3</span>
                 <h3>商品列表（接口驱动）</h3>
                 <div class="file">17-3.html</div>
                 <p>fetch 从 dummyjson.com/products 拉商品数据，骨架屏 → 卡片网格，分类按钮从接口 category 动态生成、支持关键词搜索，点卡片跳详情页。</p>
                 <span class="arrow">点击查看 →</span>
             </a>
-            <a class="card reveal" href="17-3-detail.html">
+            <a class="card reveal" href="17-3-detail.html" data-chapter="17">
                 <span class="glow"></span>
                 <span class="shine"></span>
-                <span class="num">26</span>
+                <span class="num">17-3</span>
                 <h3>商品详情（URL 参数路由）</h3>
                 <div class="file">17-3-detail.html</div>
                 <p>fetch dummyjson.com/products/{id}，通过 ?id= 参数切换商品，主图 + 多图缩略图切换、规格表、标签、价格框、上一个 / 下一个翻页，无框架手写路由。</p>
                 <span class="arrow">点击查看 →</span>
             </a>
-            <a class="card reveal" href="17-4.html">
+            <a class="card reveal" href="17-4.html" data-chapter="17">
                 <span class="glow"></span>
                 <span class="shine"></span>
-                <span class="num">27</span>
+                <span class="num">17-4</span>
                 <h3>接口测试工具（迷你 Postman）</h3>
                 <div class="file">17-4.html</div>
                 <p>支持 GET / POST / PUT / DELETE / PATCH，自定义 Headers + JSON / Form / Raw Body，响应预览（语法高亮）+ 原始文本 + 响应头三 tab，完整错误堆栈提示 + 最近 5 次历史记录。</p>
                 <span class="arrow">点击查看 →</span>
             </a>
-            <a class="card reveal" href="17-5.html">
+            <a class="card reveal" href="17-5.html" data-chapter="17">
                 <span class="glow"></span>
                 <span class="shine"></span>
-                <span class="num">28</span>
+                <span class="num">17-5</span>
                 <h3>两种定时器可视化</h3>
                 <div class="file">17-5.html</div>
                 <p>setTimeout 一次性倒计时（5 秒进度条 + 取消）与 setInterval 可配置周期循环（自定义间隔 + 目标次数自动停止），附常见坑速查表与参考。</p>
                 <span class="arrow">点击查看 →</span>
             </a>
-            <a class="card reveal" href="17-6.html">
+            <a class="card reveal" href="17-6.html" data-chapter="17">
                 <span class="glow"></span>
                 <span class="shine"></span>
-                <span class="num">29</span>
+                <span class="num">17-6</span>
                 <h3>Promise & async/await 包饺子流水线</h3>
                 <div class="file">17-6.html</div>
                 <p>买原料 → 取原料 →（和面 ‖ 和馅）→ 包饺子 → 吃饺子，真实 async 驱动的可视化流水线，附并行分支面板、速度倍速、Promise API 速查表。</p>
                 <span class="arrow">点击查看 →</span>
             </a>
-            <a class="card reveal" href="18-1.html">
+            <a class="card reveal" href="18-1.html" data-chapter="18">
                 <span class="glow"></span>
                 <span class="shine"></span>
-                <span class="num">30</span>
+                <span class="num">18-1</span>
                 <h3>Canvas 粒子文字动画（袁磊）</h3>
                 <div class="file">18-1.html</div>
                 <p>离屏 canvas 采样「袁磊」二字像素，生成两千余粒子汇聚成字，支持鼠标排斥、波浪浮动、散开重聚与暂停，半透明底色形成粒子拖尾。</p>
                 <span class="arrow">点击查看 →</span>
             </a>
-            <a class="card reveal" href="18-2.html">
+            <a class="card reveal" href="18-2.html" data-chapter="18">
                 <span class="glow"></span>
                 <span class="shine"></span>
-                <span class="num">31</span>
+                <span class="num">18-2</span>
                 <h3>Canvas 电商系统架构图</h3>
                 <div class="file">18-2.html</div>
                 <p>用户层 / 接入层 / 业务层 / 中间件 / 数据层五层架构，24 个模块全部由 Canvas 2D 绘制，虚线调用链 + 流动光点动画，悬停提示、点击详情、自动巡览、导出 PNG。</p>
                 <span class="arrow">点击查看 →</span>
             </a>
-            <a class="card reveal" href="18-3.html">
+            <a class="card reveal" href="18-3.html" data-chapter="18">
                 <span class="glow"></span>
                 <span class="shine"></span>
-                <span class="num">32</span>
+                <span class="num">18-3</span>
                 <h3>知识库智能客服架构（SVG）</h3>
                 <div class="file">18-3.html</div>
                 <p>纯 SVG 矢量绘制的科研方向架构图：渠道 / 接入会话 / 认知计算（NLU→RAG→LLM）/ 知识库 / 数据评测五层，含反馈回流曲线、六处科研切入点标注与点击查看说明。</p>
                 <span class="arrow">点击查看 →</span>
             </a>
-            <a class="card reveal" href="18-4.html">
+            <a class="card reveal" href="18-4.html" data-chapter="18">
                 <span class="glow"></span>
                 <span class="shine"></span>
-                <span class="num">33</span>
+                <span class="num">18-4</span>
                 <h3>ECharts 双图（桑基 + 雷达）</h3>
-                <div class="file">18-4.html</div>
+                <div class="file">18-4.html<span class="yl_lib">ECharts</span></div>
                 <p>本地 cdn/echarts.min.js 离线引入：桑基图还原官方 product.json 供应链流向（loading 动效 + 相邻高亮），雷达图 28 组数据、可滚动图例与 visualMap 自动着色，窗口缩放自适应。</p>
                 <span class="arrow">点击查看 →</span>
             </a>
-            <a class="card reveal" href="18-6.html">
+            <a class="card reveal" href="18-6.html" data-chapter="18">
                 <span class="glow"></span>
                 <span class="shine"></span>
-                <span class="num">34</span>
+                <span class="num">18-6</span>
                 <h3>Mermaid 智能客服双图</h3>
-                <div class="file">18-6.html</div>
+                <div class="file">18-6.html<span class="yl_lib">Mermaid</span></div>
                 <p>本地 cdn/mermaid.min.js 离线渲染：① 智能客服系统业务流程 flowchart（接入会话 / 理解检索 / 生成校验 / 人工沉淀四个子图，含反馈回流虚线）；② 11 个实体的 ER 图（用户—会话—消息—知识主线 + 工单、坐席、满意度），附实体说明表。</p>
                 <span class="arrow">点击查看 →</span>
             </a>
-            <a class="card reveal" href="18-7.html">
+            <a class="card reveal" href="18-7.html" data-chapter="18">
                 <span class="glow"></span>
                 <span class="shine"></span>
-                <span class="num">35</span>
+                <span class="num">18-7</span>
                 <h3>Three.js 两个 3D 图表</h3>
-                <div class="file">18-7.html</div>
+                <div class="file">18-7.html<span class="yl_lib">Three.js</span></div>
                 <p>本地 cdn/three.min.js 离线渲染：① 3D 立体柱状图（4 条产品线 × 6 个月，柱体逐帧生长、色相由浅到深，Raycaster 悬停提示）；② 240 个会话样本的 3D 散点图（顶点色渐变 + 线框范围 + 自动旋转），两图均支持拖动旋转、滚轮缩放、双击复位。</p>
                 <span class="arrow">点击查看 →</span>
             </a>
-            <a class="card reveal" href="18-5.html">
+            <a class="card reveal" href="18-5.html" data-chapter="18">
                 <span class="glow"></span>
                 <span class="shine"></span>
-                <span class="num">36</span>
+                <span class="num">18-5</span>
                 <h3>Three.js 3D 地球与 3D 地图</h3>
-                <div class="file">18-5.html</div>
+                <div class="file">18-5.html<span class="yl_lib">Three.js</span></div>
                 <p>本地 cdn/three.min.js + 本地地图数据离线渲染：① 3D 地球（世界海岸线球面投影 + 大气层辉光 + 星空背景，8 个城市光点与北京出发的贝塞尔飞线动画）；② 3D 中国地图（34 个省级行政区 ExtrudeGeometry 拉伸体块，高度与颜色同时映射会话量，Raycaster 悬停查看数值）。两图均支持拖动旋转、滚轮缩放、双击复位。</p>
                 <span class="arrow">点击查看 →</span>
             </a>
-            <a class="card reveal" href="18-8.html">
+            <a class="card reveal" href="18-8.html" data-chapter="18">
                 <span class="glow"></span>
                 <span class="shine"></span>
-                <span class="num">37</span>
+                <span class="num">18-8</span>
                 <h3>ECharts 数据大屏（校园二手交易平台）</h3>
-                <div class="file">18-8.html</div>
+                <div class="file">18-8.html<span class="yl_lib">ECharts</span></div>
                 <p>本地 cdn/echarts.min.js 离线渲染的三列运营大屏：左列成交额趋势 + 分类目发布量；中列中国地理地图（34 省热力着色 + 12 座城市光点 + 北京出发飞线）与 24 小时实时成交双轴图；右列品类环形图、服务质量雷达、热门单品排行。顶栏 KPI 与实时时钟，数据每 5 秒滚动刷新，窗口缩放自适应。</p>
                 <span class="arrow">点击查看 →</span>
             </a>
         </div>
 
-        <!-- ===== 本提示词 ===== -->
-        <h2 class="section-title">本提示词</h2>
-        <p class="section-desc">本次生成 index.html 所依据的用户原始指令如下。</p>
-
-        <div class="prompt-box reveal">
-            <span class="label">PROMPT</span>
-            <div class="prompt-text">创建一个新页面，包括本目录下的所有网页的超链接，使用原生代码，不使用cdn，新页面名称为index.html，主题为袁磊的《高级网页设计》课堂实践，美化页面，页面中包括本提示词。</div>
-        </div>
+        <p class="yl_empty" id="yl_empty" hidden>没有匹配的作品，试试换个关键词或点「全部」。</p>
 
     </main>
 
     <footer>
-        <p>© 2026 宁瑞祥 ·《高级网页设计》课堂实践 · 纯原生 HTML / CSS 构建，未使用任何 CDN</p>
+        <p>© 2026 宁瑞祥 · <a href="resume.html">个人简历</a> · 《高级网页设计》课程作品集 · 纯原生 HTML / CSS / JS 构建</p>
+        <p style="margin-top:6px;font-size:0.78em;opacity:0.8;">GitHub <a href="https://github.com/ningruixiang" target="_blank" rel="noopener">@ningruixiang</a></p>
     </footer>
 
     <!-- ===== 浮动按钮 ===== -->
@@ -893,6 +1281,85 @@
             window.scrollTo({ top: 0, behavior: 'smooth' });
         document.getElementById('toBottom').onclick = () =>
             window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+    </script>
+
+    <!-- ===== 检索与筛选 ===== -->
+    <script>
+        (function () {
+            const yl_cards = Array.from(document.querySelectorAll('.grid .card'));
+            const yl_input = document.getElementById('yl_search_input');
+            const yl_chips = document.getElementById('yl_chips');
+            const yl_result = document.getElementById('yl_result');
+            const yl_empty = document.getElementById('yl_empty');
+            let yl_chapter = 'all';
+
+            const yl_index = yl_cards.map(card => ({
+                el: card,
+                chapter: card.dataset.chapter || '其他',
+                text: (card.textContent || '').replace(/\s+/g, ' ').toLowerCase()
+            }));
+
+            const yl_chapters = Array.from(new Set(yl_index.map(item => item.chapter)))
+                .filter(item => /^\d+$/.test(item))
+                .sort((a, b) => Number(a) - Number(b));
+
+            const yl_chipData = [{ value: 'all', label: '全部' }].concat(
+                yl_chapters.map(item => ({ value: item, label: item + ' 章' }))
+            );
+
+            yl_chips.innerHTML = yl_chipData.map(item =>
+                '<button class="yl_chip" type="button" data-chapter="' + item.value +
+                '" aria-pressed="' + (item.value === 'all') + '">' + item.label + '</button>'
+            ).join('');
+
+            function yl_apply() {
+                const yl_keyword = yl_input.value.trim().toLowerCase();
+                let yl_shown = 0;
+
+                yl_index.forEach(item => {
+                    const yl_okChapter = yl_chapter === 'all' || item.chapter === yl_chapter;
+                    const yl_okKeyword = !yl_keyword || item.text.indexOf(yl_keyword) !== -1;
+                    const yl_ok = yl_okChapter && yl_okKeyword;
+
+                    item.el.hidden = !yl_ok;
+                    if (yl_ok) {
+                        yl_shown += 1;
+                        item.el.classList.add('show');
+                    }
+                });
+
+                yl_result.textContent = '共 ' + yl_shown + ' / ' + yl_index.length + ' 个作品' +
+                    (yl_keyword ? '，关键词「' + yl_input.value.trim() + '」' : '');
+                yl_empty.hidden = yl_shown !== 0;
+            }
+
+            yl_chips.addEventListener('click', function (event) {
+                const yl_button = event.target.closest('.yl_chip');
+                if (!yl_button) {
+                    return;
+                }
+                yl_chapter = yl_button.dataset.chapter;
+                yl_chips.querySelectorAll('.yl_chip').forEach(item => {
+                    item.setAttribute('aria-pressed', String(item === yl_button));
+                });
+                yl_apply();
+            });
+
+            let yl_timer = null;
+            yl_input.addEventListener('input', function () {
+                clearTimeout(yl_timer);
+                yl_timer = setTimeout(yl_apply, 160);
+            });
+
+            yl_input.addEventListener('keydown', function (event) {
+                if (event.key === 'Escape') {
+                    yl_input.value = '';
+                    yl_apply();
+                }
+            });
+
+            yl_apply();
+        })();
     </script>
 
 </body>

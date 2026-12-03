@@ -259,7 +259,7 @@
         // 主图 + 缩略图
         var mainImg = p.images && p.images[0] ? p.images[0] : p.thumbnail;
         var thumbsHtml = (p.images || []).map(function (im, i) {
-            return '<div class="yl_thumb' + (i === 0 ? ' active' : '') + '" data-yl-img="' + yl_escape(im) + '"><img src="' + yl_escape(im) + '" alt=""></div>';
+            return '<div class="yl_thumb' + (i === 0 ? ' active' : '') + '" data-yl-img="' + yl_escape(im) + '"><img src="' + yl_escape(im) + '" alt="" loading="lazy" decoding="async"></div>';
         }).join("");
 
         // 规格
@@ -311,7 +311,7 @@
         var html =
         '<div class="yl_detail">'
             + '<div class="yl_imgs">'
-                + '<div class="yl_main-img" id="yl_main-img"><img src="' + yl_escape(mainImg) + '" alt=""></div>'
+                + '<div class="yl_main-img" id="yl_main-img"><img src="' + yl_escape(mainImg) + '" alt="" loading="lazy" decoding="async"></div>'
                 + (thumbsHtml ? '<div class="yl_thumbs">' + thumbsHtml + '</div>' : '')
             + '</div>'
             + '<div class="yl_info">'
@@ -360,7 +360,7 @@
             t.addEventListener("click", function () {
                 document.querySelectorAll(".yl_thumb").forEach(function (x) { x.classList.remove("active"); });
                 t.classList.add("active");
-                mainImgEl.innerHTML = '<img src="' + t.getAttribute("data-yl-img") + '" alt="">';
+                mainImgEl.innerHTML = '<img src="' + t.getAttribute("data-yl-img") + '" alt="" loading="lazy" decoding="async">';
             });
         });
     }
